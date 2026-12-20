@@ -2,182 +2,192 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Dark Swiss Brutalist / Minimalist Tech UI Core Tokens */
-  --bg: #05070d;
-  --bg-raised: #080c16;
-  --bg-sunken: #03050a;
+  /* Apple Design System — Dark Mode Monochrome */
+  --bg: #000000;
+  --bg-raised: #141416;
+  --bg-sunken: #000000;
 
-  --ink: #ededed;
+  --surface: #161618;
+  --surface2: #242426;
+  --surface3: #323236;
+  --card-surface: #161618;
+  --card-hover: #242426;
+  --drawer-bg: #161618;
+
+  --glass: rgba(0, 0, 0, 0.82);
+  --glass-elevated: rgba(34, 34, 38, 0.9);
+  --glass-border: transparent;
+
+  --ink: #f2f2f7;
   --ink-strong: #ffffff;
-  --muted: #a1a1aa;
-  --faint: #71717a;
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.28);
+  --text: #f2f2f7;
+  --text-2: #aeaeb2;
+  --text-3: #8e8e93;
+  --muted: #aeaeb2;
+  --faint: #8e8e93;
 
-  /* Tekken-inspired arena palette */
-  --accent: #e53935;
-  --accent-ink: #ff6b66;
-  --accent-soft: rgba(229, 57, 53, 0.12);
-  --accent-contrast: #ffffff;
-  --accent-gradient: #e53935;
-  --accent-gradient-soft: rgba(229, 57, 53, 0.08);
-  --accent-surface-gradient: #1a0b0b;
-  --accent-border-soft: rgba(229, 57, 53, 0.35);
-  --accent-blue: #38bdf8;
-  --accent-blue-ink: #7dd3fc;
-  --accent-blue-soft: rgba(56, 189, 248, 0.13);
-  --accent-blue-border: rgba(56, 189, 248, 0.42);
-  --accent-teal: #2dd4bf;
-  --accent-teal-ink: #5eead4;
-  --accent-teal-soft: rgba(45, 212, 191, 0.13);
-  --accent-teal-border: rgba(45, 212, 191, 0.42);
-  --accent-gold: #f5b942;
-  --accent-gold-ink: #fcd34d;
-  --accent-gold-soft: rgba(245, 185, 66, 0.14);
-  --accent-gold-border: rgba(245, 185, 66, 0.44);
+  --line: transparent;
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --border: transparent;
+  --border2: rgba(255, 255, 255, 0.28);
+  --card-border: transparent;
 
-  --danger: #ef4444;
-  --win: #4ade80;
-  --win-bg: rgba(34, 197, 94, 0.16);
-  --win-border: rgba(74, 222, 128, 0.5);
-  --loss: #f87171;
-  --loss-bg: rgba(239, 68, 68, 0.14);
-  --loss-border: rgba(248, 113, 113, 0.45);
-  --invert-bg: #ffffff;
-  --invert-fg: #000000;
-  --scanline: rgba(255, 255, 255, 0.03);
+  /* Monochrome Accent Tokens (Dark Mode: Stark White on Black) */
+  --accent: #ffffff;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --accent-contrast: #000000;
+  --accent-border-soft: rgba(255, 255, 255, 0.28);
 
-  /* Semantic UI Surfaces: Deep Black & Subtle Graphite */
-  --surface: #0a0d16;
-  --surface2: #111827;
-  --surface3: #1b2538;
-  --card-surface: #0a0d16;
-  --card-border: var(--line);
-  --card-hover: #172033;
-  --drawer-bg: #0a0d16;
-  --border: rgba(148, 163, 184, 0.2);
-  --border2: rgba(148, 163, 184, 0.38);
+  --accent-blue: #ffffff;
+  --accent-blue-ink: #f5f5f7;
+  --accent-blue-soft: rgba(255, 255, 255, 0.12);
+  --accent-blue-border: transparent;
 
-  /* Semantic Typography */
-  --text: #ededed;
-  --text-2: #a1a1aa;
-  --text-3: #71717a;
+  --accent-teal: #e5e5ea;
+  --accent-teal-ink: #f2f2f7;
+  --accent-teal-soft: rgba(255, 255, 255, 0.1);
+  --accent-teal-border: transparent;
 
-  /* Minimalist Technical Semantic Colors */
-  --credit: #38bdf8;
-  --credit-gradient: #38bdf8;
-  --credit-bg: rgba(56, 189, 248, 0.1);
-  --credit-border: rgba(56, 189, 248, 0.35);
-  --credit-surface-gradient: #07151b;
+  --accent-gold: #ffffff;
+  --accent-gold-ink: #ffffff;
+  --accent-gold-soft: rgba(255, 255, 255, 0.12);
+  --accent-gold-border: transparent;
 
-  --debit: #71717a;
-  --debit-gradient: #71717a;
-  --debit-bg: rgba(255, 255, 255, 0.04);
-  --debit-border: rgba(255, 255, 255, 0.12);
-  --debit-surface-gradient: #0c0c0d;
+  --win: #ffffff;
+  --win-ink: #ffffff;
+  --win-bg: rgba(255, 255, 255, 0.14);
+  --win-border: transparent;
 
-  --amber: #f5b942;
-  --amber-bg: rgba(245, 185, 66, 0.1);
-  --amber-border: rgba(245, 185, 66, 0.35);
-  --amber-surface-gradient: #1a1407;
+  --loss: #8e8e93;
+  --loss-ink: #aeaeb2;
+  --loss-bg: rgba(255, 255, 255, 0.06);
+  --loss-border: transparent;
 
+  --danger: #e5e5ea;
+  --credit: #ffffff;
+  --credit-bg: rgba(255, 255, 255, 0.12);
+  --credit-border: transparent;
+  --debit: #8e8e93;
+  --debit-bg: rgba(255, 255, 255, 0.06);
+  --debit-border: transparent;
+  --amber: #f2f2f7;
+  --amber-bg: rgba(255, 255, 255, 0.12);
+  --amber-border: transparent;
   --info: #ffffff;
 
-  /* Typography Scale */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --segment-track: rgba(118, 118, 128, 0.24);
+  --segment-active: #ffffff;
+  --segment-active-ink: #000000;
+  --segment-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
 
-  /* Sharp Square Corners: 0px Radius System */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-full: 0px;
-  --radius: 0px;
-  --card-radius: 0px;
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Spacing Grid */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
+  /* Apple Soft Elevation Shadows (replaces borders/lines) */
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.72);
 
-  --shadow: none;
-  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.9);
-  --sidebar-w: 240px;
-  --transition: 0.12s ease;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.18s var(--ease-apple);
 }
 
-/* Light Mode: Stark Swiss High-Contrast Editorial Paper */
+/* Apple Design System — Light Mode Monochrome */
 [data-color-scheme="light"],
 [data-theme="light"] {
-  --bg: #ffffff;
-  --bg-raised: #f7f7f8;
-  --bg-sunken: #ededed;
+  --bg: #f2f2f7;
+  --bg-raised: #ffffff;
+  --bg-sunken: #e5e5ea;
+
   --surface: #ffffff;
-  --surface2: #f2f6fb;
-  --surface3: #e2eaf4;
+  --surface2: #f2f2f7;
+  --surface3: #e5e5ea;
   --card-surface: #ffffff;
-  --card-border: rgba(0, 0, 0, 0.12);
-  --card-hover: #f4f4f5;
+  --card-hover: #f7f7fa;
   --drawer-bg: #ffffff;
-  --ink: #09090b;
+
+  --glass: rgba(242, 242, 247, 0.82);
+  --glass-elevated: rgba(255, 255, 255, 0.94);
+  --glass-border: transparent;
+
+  --ink: #1c1c1e;
   --ink-strong: #000000;
-  --muted: #52525b;
-  --faint: #71717a;
-  --line: rgba(0, 0, 0, 0.12);
-  --line-strong: rgba(0, 0, 0, 0.28);
-  --border: rgba(0, 0, 0, 0.12);
-  --border2: rgba(0, 0, 0, 0.28);
-  --text: #09090b;
-  --text-2: #52525b;
-  --text-3: #71717a;
-  --accent: #b4232a;
-  --accent-ink: #8f1d24;
-  --accent-soft: rgba(180, 35, 42, 0.1);
-  --accent-dark: #7f1d1d;
+  --text: #1c1c1e;
+  --text-2: #636366;
+  --text-3: #8e8e93;
+  --muted: #636366;
+  --faint: #8e8e93;
+
+  --line: transparent;
+  --line-strong: rgba(0, 0, 0, 0.22);
+  --border: transparent;
+  --border2: rgba(0, 0, 0, 0.22);
+  --card-border: transparent;
+
+  /* Monochrome Accent Tokens (Light Mode: Pure Black on White) */
+  --accent: #111113;
+  --accent-ink: #000000;
+  --accent-soft: rgba(0, 0, 0, 0.07);
   --accent-contrast: #ffffff;
-  --accent-gradient: #b4232a;
-  --accent-gradient-soft: rgba(180, 35, 42, 0.06);
-  --accent-surface-gradient: #fff3f3;
-  --accent-border-soft: rgba(180, 35, 42, 0.28);
-  --accent-blue: #0284c7;
-  --accent-blue-ink: #0369a1;
-  --accent-blue-soft: rgba(2, 132, 199, 0.1);
-  --accent-blue-border: rgba(3, 105, 161, 0.3);
-  --accent-teal: #0f766e;
-  --accent-teal-ink: #0f766e;
-  --accent-teal-soft: rgba(15, 118, 110, 0.1);
-  --accent-teal-border: rgba(15, 118, 110, 0.28);
-  --accent-gold: #a16207;
-  --accent-gold-ink: #854d0e;
-  --accent-gold-soft: rgba(161, 98, 7, 0.1);
-  --accent-gold-border: rgba(161, 98, 7, 0.28);
-  --danger: #dc2626;
-  --win: #15803d;
-  --win-bg: rgba(22, 163, 74, 0.1);
-  --win-border: rgba(21, 128, 61, 0.35);
-  --loss: #b91c1c;
-  --loss-bg: rgba(220, 38, 38, 0.1);
-  --loss-border: rgba(185, 28, 28, 0.3);
-  --credit: #0369a1;
-  --credit-bg: rgba(3, 105, 161, 0.08);
-  --credit-border: rgba(3, 105, 161, 0.25);
-  --debit: #71717a;
+  --accent-border-soft: rgba(0, 0, 0, 0.22);
+
+  --accent-blue: #111113;
+  --accent-blue-ink: #1c1c1e;
+  --accent-blue-soft: rgba(0, 0, 0, 0.07);
+  --accent-blue-border: transparent;
+
+  --accent-teal: #2c2c2e;
+  --accent-teal-ink: #1c1c1e;
+  --accent-teal-soft: rgba(0, 0, 0, 0.06);
+  --accent-teal-border: transparent;
+
+  --accent-gold: #111113;
+  --accent-gold-ink: #000000;
+  --accent-gold-soft: rgba(0, 0, 0, 0.06);
+  --accent-gold-border: transparent;
+
+  --win: #111113;
+  --win-ink: #000000;
+  --win-bg: rgba(0, 0, 0, 0.07);
+  --win-border: transparent;
+
+  --loss: #8e8e93;
+  --loss-ink: #636366;
+  --loss-bg: rgba(0, 0, 0, 0.04);
+  --loss-border: transparent;
+
+  --danger: #111113;
+  --credit: #111113;
+  --credit-bg: rgba(0, 0, 0, 0.07);
+  --credit-border: transparent;
+  --debit: #8e8e93;
   --debit-bg: rgba(0, 0, 0, 0.04);
-  --debit-border: rgba(0, 0, 0, 0.12);
-  --amber: #a16207;
-  --amber-bg: rgba(161, 98, 7, 0.08);
-  --amber-border: rgba(161, 98, 7, 0.25);
-  --info: #09090b;
-  --shadow: none;
-  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --debit-border: transparent;
+  --amber: #1c1c1e;
+  --amber-bg: rgba(0, 0, 0, 0.06);
+  --amber-border: transparent;
+  --info: #111113;
+
+  --segment-track: rgba(0, 0, 0, 0.06);
+  --segment-active: #ffffff;
+  --segment-active-ink: #000000;
+  --segment-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04);
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.18);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -187,65 +197,10 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple);
 }
 
-/* Dark Mode: Deep Black with Precision Swiss Technical Grid */
-[data-theme="dark"] body,
-[data-color-scheme="dark"] body,
-.dark body {
-  background-color: #05070d;
-  background-image:
-    radial-gradient(circle at 8% 0%, rgba(229, 57, 53, 0.16), transparent 28%),
-    radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.12), transparent 26%),
-    radial-gradient(circle at 78% 92%, rgba(245, 185, 66, 0.08), transparent 24%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-attachment: fixed;
-}
-
-/* Light Mode: Subtle Swiss Technical Grid */
-[data-theme="light"] body,
-[data-color-scheme="light"] body {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(circle at 8% 0%, rgba(180, 35, 42, 0.1), transparent 28%),
-    radial-gradient(circle at 92% 10%, rgba(2, 132, 199, 0.08), transparent 26%),
-    radial-gradient(circle at 78% 92%, rgba(161, 98, 7, 0.07), transparent 24%),
-    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-attachment: fixed;
-}
-
-/* Keep shared utility classes readable on light surfaces. */
-[data-theme="light"] .text-white,
-[data-color-scheme="light"] .text-white {
-  color: var(--text) !important;
-}
-
-[data-theme="light"] .hover\:text-white:hover,
-[data-color-scheme="light"] .hover\:text-white:hover {
-  color: var(--text) !important;
-}
-
-[data-theme="light"] .border-white,
-[data-color-scheme="light"] .border-white {
-  border-color: var(--border2) !important;
-}
-
-/* Brutalist Enforcements: Sharp square edges everywhere */
-button,
-input,
-select,
-textarea,
-.card,
-[role="dialog"] {
-  border-radius: 0px !important;
-}
-
+/* Monochrome focus ring */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -255,23 +210,55 @@ textarea:focus-visible {
 }
 
 .font-display {
-  font-family: var(--font-display), var(--font-sans);
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
-/* Custom Minimalist Hairline Scrollbars */
+/* Apple Glass Surfaces (no hairline split borders) */
+.apple-glass {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-glass-elevated {
+  background-color: var(--glass-elevated);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+
+/* Soft borderless surface elevation */
+.apple-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Apple UISegmentedControl */
+.apple-segment-track {
+  background-color: var(--segment-track);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.apple-segment-active {
+  background-color: var(--segment-active);
+  box-shadow: var(--segment-shadow);
+  color: var(--segment-active-ink);
+}
+
+/* Soft thin scrollbars */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border2);
-  border-radius: 0px;
+  border-radius: 9999px;
 }
 
-/* Hide scrollbars for clean technical carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -282,13 +269,22 @@ textarea:focus-visible {
 
 /* Mobile Safe Area Insets */
 .pb-safe {
-  padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
 }
 .pt-safe {
   padding-top: max(0px, env(safe-area-inset-top, 0px));
 }
 
-/* Touch feedback helper */
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Touch optimization */
 @media (hover: none) and (pointer: coarse) {
   button, input, select, textarea {
     touch-action: manipulation;

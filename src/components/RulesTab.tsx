@@ -18,107 +18,99 @@ export const RulesTab: React.FC<RulesTabProps> = ({ playerCount, format = 'doubl
 
   const rules = [
     {
-      num: '01',
-      title: 'MATCH FORMAT (BEST OF 3)',
+      title: 'Match Format',
       icon: Flame,
-      content: 'First to 2 rounds (Best of 3 rounds) wins the match fixture. Standard 60 seconds round timer on competitive Tekken 7 tournament regulations.',
+      content: (
+        <p className="text-[14px] text-[var(--text-2)] leading-relaxed">
+          First to 2 rounds (best of 3) wins the match. Standard 60-second round timer under competitive Tekken 7 tournament rules.
+        </p>
+      ),
     },
     {
-      num: '02',
-      title: 'POINTS ALLOCATION MATRIX',
+      title: 'Points System',
       icon: Trophy,
       content: (
-        <div className="space-y-1.5 text-xs font-mono">
-          <div className="flex items-center justify-between border-b border-[var(--border)] pb-1">
-            <span>Win 2–0:</span>
-            <span className="font-bold text-white">+3 PTS</span>
+        <div className="space-y-1.5 text-[14px] tabular-nums">
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--surface2)]">
+            <span className="text-[var(--text-2)]">Win 2–0</span>
+            <span className="font-semibold text-[var(--ink-strong)]">+3 pts</span>
           </div>
-          <div className="flex items-center justify-between border-b border-[var(--border)] pb-1">
-            <span>Win 2–1:</span>
-            <span className="font-bold text-white">+2 PTS</span>
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--surface2)]">
+            <span className="text-[var(--text-2)]">Win 2–1</span>
+            <span className="font-semibold text-[var(--ink-strong)]">+2 pts</span>
           </div>
-          <div className="flex items-center justify-between">
-            <span>Loss:</span>
-            <span className="text-[var(--text-3)]">0 PTS</span>
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--surface2)]/60">
+            <span className="text-[var(--text-3)]">Loss</span>
+            <span className="text-[var(--text-3)]">0 pts</span>
           </div>
         </div>
       ),
     },
     {
-      num: '03',
-      title: isSingle ? 'Play everyone once' : 'Play everyone twice',
+      title: isSingle ? 'Play Everyone Once' : 'Play Everyone Twice',
       icon: Scale,
-      content: isSingle
-        ? `Each competitor faces every rival once (${totalMatches} total fixtures across ${totalRounds} rounds). Direct head-to-head qualification.`
-        : `Each competitor plays every rival twice across Leg 1 and Leg 2 (${totalMatches} total fixtures across ${totalRounds} rounds).`,
+      content: (
+        <p className="text-[14px] text-[var(--text-2)] leading-relaxed tabular-nums">
+          {isSingle
+            ? `Every player faces each rival once (${totalMatches} total matches across ${totalRounds} rounds).`
+            : `Every player faces each rival twice across Leg 1 and Leg 2 (${totalMatches} total matches across ${totalRounds} rounds).`}
+        </p>
+      ),
     },
     {
-      num: '04',
-      title: 'If players tie',
+      title: 'Tie-Breakers',
       icon: ShieldCheck,
       content: (
-        <ol className="list-decimal list-inside space-y-1 text-xs font-mono text-[var(--text-2)]">
-          <li>Championship Points (PTS)</li>
-          <li>Total Match Victories (W)</li>
-          <li>Round Difference (DIFF)</li>
-          <li>Head-to-head record between tied competitors</li>
+        <ol className="list-decimal list-inside space-y-1.5 text-[14px] text-[var(--text-2)] leading-relaxed">
+          <li>Total championship points</li>
+          <li>Total match wins</li>
+          <li>Round differential (Diff)</li>
+          <li>Head-to-head record between tied players</li>
         </ol>
       ),
     },
     {
-      num: '05',
-      title: 'DOUBLE-ELIMINATION PLAYOFFS',
+      title: 'Double-Elimination Playoffs',
       icon: GitBranch,
-      content: 'Top 4 seeds advance to the championship bracket. Semifinal losers enter the lower bracket for a second chance to contest the Grand Final.',
+      content: (
+        <p className="text-[14px] text-[var(--text-2)] leading-relaxed">
+          The top 4 players advance to playoffs. Opening semifinal losers move to the lower bracket for a second chance to reach the Grand Final.
+        </p>
+      ),
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Editorial Section Container: Sharp 1px Border & Deep Black Background */}
-      <div className="bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="font-display font-black text-lg sm:text-xl text-[var(--ink-strong)]">
-              How it works
-            </h2>
-            <p className="text-xs text-[var(--text-3)]">
-              Simple rules for matches, points, ties, and playoffs.
-            </p>
-          </div>
+      <div className="space-y-1">
+        <h1 className="font-display font-bold text-[30px] sm:text-[34px] leading-[1.08] tracking-[-0.025em] text-[var(--ink-strong)]">
+          How It Works
+        </h1>
+        <p className="text-[14px] text-[var(--text-2)]">
+          Rules for matches, points, ties, and playoffs · {isSingle ? 'Play once' : 'Play twice'}
+        </p>
+      </div>
 
-          <div className="text-xs font-mono text-[var(--text-3)] uppercase tracking-wider">
-            {isSingle ? 'Play once' : 'Play twice'}
-          </div>
-        </div>
-
-        {/* Numbered Rules Editorial Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {rules.map((rule) => {
-            const Icon = rule.icon;
-            return (
-              <div
-                key={rule.num}
-                className="p-4 bg-[var(--surface2)] border border-[var(--border)] space-y-3 font-mono"
-              >
-                <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
-                  <div className="flex items-center gap-2">
-                    <Icon className="w-4 h-4 text-white" />
-                    <h3 className="font-bold text-xs text-[var(--ink-strong)] tracking-wider">
-                      {rule.title}
-                    </h3>
-                  </div>
-                  <span className="text-[10px] text-[var(--text-3)]">
-                    RULE.{rule.num}
-                  </span>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {rules.map((rule) => {
+          const Icon = rule.icon;
+          return (
+            <div
+              key={rule.title}
+              className="apple-card rounded-[20px] p-5 space-y-3.5"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[var(--surface2)] text-[var(--ink-strong)] flex items-center justify-center shrink-0">
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={1.9} />
                 </div>
-                <div className="text-xs text-[var(--text-2)] leading-relaxed">
-                  {rule.content}
-                </div>
+                <h2 className="text-[16px] font-semibold text-[var(--ink-strong)]">
+                  {rule.title}
+                </h2>
               </div>
-            );
-          })}
-        </div>
+              <div>{rule.content}</div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

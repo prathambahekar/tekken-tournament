@@ -3,7 +3,7 @@ import { StandingsRow, KnockoutMatchId } from '../types';
 import { FighterAvatar } from './FighterAvatar';
 import { computeKnockout } from '../utils/tournament';
 import confetti from 'canvas-confetti';
-import { Trophy, Copy, Check, RotateCcw, GitBranch, List } from 'lucide-react';
+import { Trophy, Copy, Check, RotateCcw, GitBranch, List, ArrowDown } from 'lucide-react';
 
 interface KnockoutTabProps {
   standings: StandingsRow[];
@@ -46,27 +46,29 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
   const championStandingsRow = championIndex != null ? standings.find((s) => s.i === championIndex) : null;
   const runnerUpStandingsRow = runnerUpIndex != null ? standings.find((s) => s.i === runnerUpIndex) : null;
 
-  // Trigger victory confetti when champion is crowned.
   useEffect(() => {
     if (championIndex != null) {
       try {
         confetti({
-          particleCount: 80,
+          particleCount: 70,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ['#e53935', '#38bdf8', '#f5b942', '#2dd4bf'],
+          colors: ['#111113', '#52525b', '#a1a1aa', '#e4e4e7', '#ffffff'],
         });
       } catch {
-        // Safe fallback
+        // safe fallback
       }
     }
   }, [championIndex]);
 
   const handleCopyRecap = () => {
     if (!championStandingsRow) return;
-    const text = `🏆 TEKKEN 7 TOURNAMENT RESULTS 🏆\n` +
+    const text =
+      `🏆 TEKKEN 7 TOURNAMENT RESULTS 🏆\n` +
       `🥇 Champion: ${championStandingsRow.name} (${championStandingsRow.fighter?.name || 'Fighter'})\n` +
-      (runnerUpStandingsRow ? `🥈 Runner-Up: ${runnerUpStandingsRow.name} (${runnerUpStandingsRow.fighter?.name || 'Fighter'})\n` : '') +
+      (runnerUpStandingsRow
+        ? `🥈 Runner-Up: ${runnerUpStandingsRow.name} (${runnerUpStandingsRow.fighter?.name || 'Fighter'})\n`
+        : '') +
       `\nFormat: Double-Elimination Top 4 Playoffs`;
 
     navigator.clipboard.writeText(text);
@@ -87,7 +89,7 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
 
   const hasAnyKnockoutResult = Object.values(koResults).some((val) => val != null);
 
-  // Flowchart canvas layout geometry
+  // Flowchart canvas geometry
   const CANVAS_W = 1040;
   const CANVAS_H = 430;
 
@@ -104,7 +106,7 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
     const pos = POSITIONS[matchId];
     return {
       x: pos.x + pos.w,
-      y: type === 'w' ? pos.y + 44 : pos.y + 104,
+      y: type === 'w' ? pos.y + 62 : pos.y + 108,
     };
   };
 
@@ -112,7 +114,7 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
     const pos = POSITIONS[matchId];
     return {
       x: pos.x,
-      y: slotIndex === 0 ? pos.y + 44 : pos.y + 104,
+      y: slotIndex === 0 ? pos.y + 62 : pos.y + 108,
     };
   };
 
@@ -148,9 +150,13 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
 
     if (!details) {
       return (
-        <div className={`flex items-center justify-between px-2.5 py-1.5 border border-[var(--border)] bg-[var(--surface2)] text-xs font-mono text-[var(--text-3)] select-none ${compact ? 'h-[36px]' : 'min-h-[46px]'}`}>
-          <span className="italic">TBD (PENDING)</span>
-          <span className="text-[9px] uppercase">SLOT {slotIndex + 1}</span>
+        <div
+          className={`flex items-center justify-between px-3 rounded-xl bg-[var(--surface2)]/60 text-[12px] text-[var(--text-3)] select-none ${
+            compact ? 'h-[38px]' : 'min-h-[48px]'
+          }`}
+        >
+          <span>To be decided</span>
+          <span className="text-[11px] opacity-70">Slot {slotIndex + 1}</span>
         </div>
       );
     }
@@ -160,38 +166,45 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
         type="button"
         disabled={!isClickable}
         onClick={() => onSelectWinner(matchId, details.index)}
-        className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${compact ? 'h-[36px]' : 'min-h-[46px]'} ${
+        className={`w-full flex items-center justify-between px-2.5 rounded-xl text-left transition-all active:scale-[0.98] ${
+          compact ? 'h-[38px]' : 'min-h-[48px] py-1.5'
+        } ${
           isWinner
-            ? 'bg-[var(--accent-gold)] text-black border border-[var(--accent-gold)] font-bold'
+            ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold shadow-sm'
             : isLoser
-            ? 'opacity-40 bg-[var(--surface2)] text-[var(--text-3)] line-through border border-[var(--border)]'
-            : 'bg-[var(--surface2)] hover:bg-[var(--surface3)] text-[var(--text)] border border-[var(--border)]'
+            ? 'opacity-40 bg-[var(--surface2)]/50 text-[var(--text-3)] line-through'
+            : 'bg-[var(--surface2)] hover:bg-[var(--surface3)] text-[var(--ink-strong)]'
         }`}
       >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <FighterAvatar fighter={details.fighter} name={details.name} size={compact ? 'xs' : 'sm'} />
+        <div className="flex items-center gap-2 min-w-0">
+          <FighterAvatar
+            fighter={details.fighter}
+            name={details.name}
+            size={compact ? 'xs' : 'sm'}
+          />
           <div className="min-w-0">
-            <span className="block text-xs font-bold truncate leading-tight font-sans">
+            <span className="block text-[13px] font-semibold truncate leading-tight">
               {details.name}
             </span>
-            {details.fighter && (
-              <span className="block text-[10px] text-[var(--text-3)] truncate leading-tight font-mono">
+            {details.fighter && !compact && (
+              <span
+                className={`block text-[11px] truncate leading-tight mt-0.5 ${
+                  isWinner ? 'opacity-75' : 'text-[var(--text-3)]'
+                }`}
+              >
                 {details.fighter.name}
               </span>
             )}
           </div>
         </div>
 
-        {!isWinner && !compact && winner === null ? (
-          <span className="text-[10px] text-[var(--text-3)] ml-1 shrink-0 font-mono">
-            &rarr;
-          </span>
+        {isWinner ? (
+          <Check className="w-3.5 h-3.5 shrink-0 ml-1" strokeWidth={2.75} />
         ) : null}
       </button>
     );
   };
 
-  // Render match card inside the flowchart canvas
   const renderFlowchartCard = (id: KnockoutMatchId) => {
     const match = ko[id];
     const pos = POSITIONS[id];
@@ -207,17 +220,14 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
           width: `${pos.w}px`,
           height: `${pos.h}px`,
         }}
-        className={`p-2.5 flex flex-col justify-between select-none z-10 transition-colors bg-[var(--surface)] border ${
-          isFinal ? 'border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/50' : 'border-[var(--border2)]'
+        className={`apple-card rounded-2xl p-3 flex flex-col justify-between select-none z-10 ${
+          isFinal ? 'shadow-[var(--shadow-elevated)]' : ''
         }`}
       >
-        <div className="flex items-center justify-between gap-1.5 text-[10px] font-mono pb-1 border-b border-[var(--border)] mb-1 uppercase">
-          <span className="font-bold tracking-tight truncate text-[var(--ink-strong)]">
-            {isFinal && <Trophy className="w-3 h-3 inline mr-1 -mt-0.5" />}
+        <div className="flex items-center justify-between gap-1.5 text-[11px] font-semibold pb-1.5">
+          <span className="truncate text-[var(--ink-strong)] inline-flex items-center gap-1">
+            {isFinal && <Trophy className="w-3.5 h-3.5 text-[var(--ink-strong)] shrink-0" />}
             {match.title}
-          </span>
-          <span className="text-[9px] text-[var(--text-3)] shrink-0">
-            {id.toUpperCase()}
           </span>
         </div>
 
@@ -229,7 +239,6 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
     );
   };
 
-  // Render match card in stacked List mode
   const renderListCard = (id: KnockoutMatchId) => {
     const match = ko[id];
     const isFinal = id === 'f';
@@ -237,24 +246,24 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
     return (
       <div
         key={id}
-        className={`p-3.5 border bg-[var(--surface2)] space-y-3 ${
-          isFinal ? 'border-[var(--accent-gold)]' : 'border-[var(--border)]'
+        className={`apple-card rounded-2xl p-4 space-y-3 ${
+          isFinal ? 'shadow-[var(--shadow-elevated)]' : ''
         }`}
       >
-        <div className="flex items-center justify-between text-xs font-mono border-b border-[var(--border)] pb-2 uppercase">
-          <span className="font-bold text-[var(--ink-strong)] flex items-center gap-1.5">
-            {isFinal && <Trophy className="w-3.5 h-3.5 text-[var(--accent-gold)]" />}
+        <div className="flex items-center justify-between text-[13px] font-semibold">
+          <span className="text-[var(--ink-strong)] flex items-center gap-1.5">
+            {isFinal && <Trophy className="w-4 h-4 text-[var(--ink-strong)]" />}
             <span>{match.title}</span>
           </span>
-          <span className="text-[10px] text-[var(--text-3)]">
-            MATCH {id.toUpperCase()}
+          <span className="text-[11px] font-normal text-[var(--text-3)]">
+            {isFinal ? 'Championship' : 'Tap winner'}
           </span>
         </div>
 
         <div className="space-y-2">
           {renderSlot(id, match.players[0], 0, match.winner, false)}
-          <div className="flex items-center justify-center -my-1">
-            <span className="text-[10px] font-mono text-[var(--text-3)]">VS</span>
+          <div className="flex items-center justify-center">
+            <span className="text-[11px] font-medium text-[var(--text-3)]">vs</span>
           </div>
           {renderSlot(id, match.players[1], 1, match.winner, false)}
         </div>
@@ -264,249 +273,216 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Editorial Section Container: Sharp 1px Border & Deep Black Background */}
-      <div className="bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-6 space-y-6">
-        {/* Section Header with Numbered Label */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs text-[var(--text-3)] font-semibold tracking-wider">
-                04 //
-              </span>
-              <h2 className="font-display font-black text-lg sm:text-xl text-[var(--ink-strong)] uppercase tracking-tight">
-                KNOCKOUT PLAYOFFS
-              </h2>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 self-start sm:self-auto">
-            {/* View Mode Toggle: Flowchart vs List */}
-            <div className="inline-flex border border-[var(--border)] bg-[var(--surface2)] text-xs font-mono">
-              <button
-                type="button"
-                onClick={() => setViewMode('flowchart')}
-                className={`px-3 py-1.5 transition-colors inline-flex items-center gap-1.5 ${
-                  viewMode === 'flowchart'
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold'
-                    : 'text-[var(--text-3)] hover:text-[var(--text)]'
-                }`}
-              >
-                <GitBranch className="w-3.5 h-3.5" />
-                <span>Bracket</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('cards')}
-                className={`px-3 py-1.5 transition-colors border-l border-[var(--border)] inline-flex items-center gap-1.5 ${
-                  viewMode === 'cards'
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold'
-                    : 'text-[var(--text-3)] hover:text-[var(--text)]'
-                }`}
-              >
-                <List className="w-3.5 h-3.5" />
-                <span>List</span>
-              </button>
-            </div>
-
-            {hasAnyKnockoutResult && (
-              <button
-                onClick={onResetKnockout}
-                className="h-8 px-2.5 bg-[var(--surface2)] text-xs font-mono text-[var(--text-2)] hover:text-[var(--danger)] hover:border-[var(--danger)] border border-[var(--border)] transition-colors inline-flex items-center gap-1"
-                title="Reset bracket results"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Clear bracket</span>
-              </button>
-            )}
-          </div>
+      {/* Apple Large Title Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="font-display font-bold text-[30px] sm:text-[34px] leading-[1.08] tracking-[-0.025em] text-[var(--ink-strong)]">
+            Playoffs
+          </h1>
+          <p className="text-[14px] text-[var(--text-2)]">
+            Double-elimination bracket · Tap a player to advance
+          </p>
         </div>
 
-        {/* Champion Crowning Banner: Dark Swiss Brutalist Monochrome */}
-        {championStandingsRow && (
-          <div className="p-4 sm:p-5 bg-[var(--accent-gold-soft)] border border-[var(--accent-gold-border)] space-y-3 font-mono">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 border border-[var(--accent-gold)] bg-[var(--accent-gold)] text-black flex items-center justify-center shrink-0">
-                  <Trophy className="w-5 h-5 fill-black" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--text-3)] block">
-                    TOURNAMENT CHAMPION
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-display font-black text-[var(--ink-strong)] uppercase tracking-tight">
-                    {championStandingsRow.name}
-                  </h3>
-                  {championStandingsRow.fighter && (
-                    <p className="text-xs text-[var(--text-2)]">
-                      FIGHTER: <span className="text-[var(--accent-gold-ink)] font-bold">{championStandingsRow.fighter.name}</span> ({championStandingsRow.fighter.style})
-                    </p>
-                  )}
-                </div>
-              </div>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="inline-flex apple-segment-track text-[13px]">
+            <button
+              type="button"
+              onClick={() => setViewMode('flowchart')}
+              className={`px-3.5 py-1.5 rounded-[8px] font-medium transition-all inline-flex items-center gap-1.5 whitespace-nowrap ${
+                viewMode === 'flowchart'
+                  ? 'apple-segment-active font-semibold'
+                  : 'text-[var(--text-2)] hover:text-[var(--ink-strong)]'
+              }`}
+            >
+              <GitBranch className="w-3.5 h-3.5" />
+              <span>Bracket</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('cards')}
+              className={`px-3.5 py-1.5 rounded-[8px] font-medium transition-all inline-flex items-center gap-1.5 whitespace-nowrap ${
+                viewMode === 'cards'
+                  ? 'apple-segment-active font-semibold'
+                  : 'text-[var(--text-2)] hover:text-[var(--ink-strong)]'
+              }`}
+            >
+              <List className="w-3.5 h-3.5" />
+              <span>List</span>
+            </button>
+          </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0">
-                {runnerUpStandingsRow && (
-                  <div className="text-left sm:text-right">
-                    <span className="text-[10px] text-[var(--text-3)] block uppercase tracking-wider">
-                      RUNNER-UP
-                    </span>
-                    <span className="text-xs font-bold text-[var(--ink-strong)]">
-                      {runnerUpStandingsRow.name}
-                    </span>
+          {hasAnyKnockoutResult && (
+            <button
+              type="button"
+              onClick={onResetKnockout}
+              className="h-[34px] px-3 rounded-[10px] bg-[var(--surface)] shadow-[var(--shadow-card)] text-[var(--text-2)] hover:text-[var(--ink-strong)] text-[13px] font-medium transition-all inline-flex items-center gap-1.5 active:scale-95 whitespace-nowrap"
+              title="Reset bracket results"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Clear</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Monochrome Champion Banner */}
+      {championStandingsRow && (
+        <div className="rounded-[22px] p-5 bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[var(--shadow-elevated)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--accent-contrast)]/15 flex items-center justify-center shrink-0">
+                <Trophy className="w-6 h-6" />
+              </div>
+              <div>
+                <span className="text-[12px] font-medium opacity-75 block">
+                  Tournament Champion
+                </span>
+                <h2 className="text-[22px] sm:text-[24px] font-display font-bold leading-tight">
+                  {championStandingsRow.name}
+                </h2>
+                {championStandingsRow.fighter && (
+                  <p className="text-[13px] opacity-75 mt-0.5">
+                    {championStandingsRow.fighter.name} · {championStandingsRow.fighter.style}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between sm:justify-end gap-4">
+              {runnerUpStandingsRow && (
+                <div className="text-left sm:text-right">
+                  <span className="text-[11px] opacity-65 block">Runner-up</span>
+                  <span className="text-[14px] font-semibold">
+                    {runnerUpStandingsRow.name}
+                  </span>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={handleCopyRecap}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[var(--accent-contrast)] text-[var(--accent)] hover:opacity-90 active:scale-[0.97] transition-all shrink-0"
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                <span>{copied ? 'Copied' : 'Copy Summary'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* View Mode 1: Interactive Bracket */}
+      {viewMode === 'flowchart' && (
+        <div>
+          <div className="lg:hidden space-y-3">
+            {[
+              { label: 'Opening Semifinals', matches: ['m1', 'm2'] as KnockoutMatchId[] },
+              { label: 'Winners & Lower Bracket', matches: ['w', 'l'] as KnockoutMatchId[] },
+              { label: 'Lower Final', matches: ['r'] as KnockoutMatchId[] },
+              { label: 'Grand Final', matches: ['f'] as KnockoutMatchId[] },
+            ].map((stage, stageIndex) => (
+              <React.Fragment key={stage.label}>
+                <div className="space-y-2.5">
+                  <h3 className="text-[13px] font-semibold text-[var(--text-2)] px-1">
+                    {stage.label}
+                  </h3>
+                  <div className="space-y-2.5">
+                    {stage.matches.map((id) => renderListCard(id))}
+                  </div>
+                </div>
+                {stageIndex < 3 && (
+                  <div className="flex justify-center py-1 text-[var(--text-3)]" aria-hidden="true">
+                    <ArrowDown className="w-4 h-4" />
                   </div>
                 )}
-                <button
-                  onClick={handleCopyRecap}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold bg-[var(--accent-gold)] text-black hover:opacity-90 transition-opacity shrink-0"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied' : 'Copy summary'}</span>
-                </button>
-              </div>
+              </React.Fragment>
+            ))}
+          </div>
+
+          <div className="hidden lg:block rounded-[22px] bg-[var(--surface2)]/40 p-4 overflow-x-auto no-scrollbar">
+            <div
+              className="relative min-w-[1040px] mx-auto select-none"
+              style={{ width: `${CANVAS_W}px`, height: `${CANVAS_H}px` }}
+            >
+              <svg
+                className="absolute inset-0 pointer-events-none"
+                width={CANVAS_W}
+                height={CANVAS_H}
+                aria-hidden="true"
+              >
+                {CONNECTOR_LINKS.map((link) => {
+                  const start = getExitPoint(link.from, link.type);
+                  const end = getEntryPoint(link.to, link.targetSlot);
+                  const midX = (start.x + end.x) / 2;
+
+                  const pathD = `M ${start.x} ${start.y} C ${midX} ${start.y}, ${midX} ${end.y}, ${end.x} ${end.y}`;
+                  const strokeColor = link.isActive ? 'var(--accent)' : 'var(--border2)';
+                  const strokeWidth = link.isActive ? 2.5 : 1.5;
+
+                  return (
+                    <g key={link.id}>
+                      <path
+                        d={pathD}
+                        fill="none"
+                        stroke={strokeColor}
+                        strokeWidth={strokeWidth}
+                        strokeLinecap="round"
+                      />
+                      <circle cx={start.x} cy={start.y} r={3} fill={strokeColor} />
+                      <circle cx={end.x} cy={end.y} r={3} fill={strokeColor} />
+                    </g>
+                  );
+                })}
+              </svg>
+
+              {(['m1', 'm2', 'w', 'l', 'r', 'f'] as KnockoutMatchId[]).map((id) =>
+                renderFlowchartCard(id)
+              )}
             </div>
           </div>
-        )}
+        </div>
+      )}
 
-        {/* View Mode 1: Interactive Flowchart Canvas with Clean Technical Connectors */}
-        {viewMode === 'flowchart' && (
-          <div className="p-3 sm:p-5 border border-[var(--border)] bg-[var(--bg)]">
-            {/* Mobile Flowchart */}
-            <div className="lg:hidden space-y-3">
-              <p className="text-xs text-[var(--text-3)] pb-2 border-b border-[var(--border)]">
-                Follow the bracket from the opening matches to the final.
-              </p>
-
-              {[
-                { label: 'Opening matches', matches: ['m1', 'm2'] as KnockoutMatchId[] },
-                { label: 'Next round', matches: ['w', 'l'] as KnockoutMatchId[] },
-                { label: 'Lower final', matches: ['r'] as KnockoutMatchId[] },
-                { label: 'Grand final', matches: ['f'] as KnockoutMatchId[] },
-              ].map((stage, stageIndex) => (
-                <React.Fragment key={stage.label}>
-                  <div className="space-y-2">
-                    <h3 className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-3)]">
-                      {stage.label}
-                    </h3>
-                    <div className="space-y-2">
-                      {stage.matches.map((id) => renderListCard(id))}
-                    </div>
-                  </div>
-                  {stageIndex < 3 && (
-                    <div className="flex justify-center text-lg text-[var(--text-3)]" aria-hidden="true">
-                      ↓
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-
-            {/* Desktop Flowchart */}
-            <div className="hidden lg:block">
-              <div className="overflow-x-auto no-scrollbar">
-                {/* Diagram */}
-                <div
-                  className="relative min-w-[1040px] select-none"
-                  style={{ width: `${CANVAS_W}px`, height: `${CANVAS_H}px` }}
-                >
-                  <svg
-                    className="absolute inset-0 pointer-events-none"
-                    width={CANVAS_W}
-                    height={CANVAS_H}
-                    aria-hidden="true"
-                  >
-                    {CONNECTOR_LINKS.map((link) => {
-                      const start = getExitPoint(link.from, link.type);
-                      const end = getEntryPoint(link.to, link.targetSlot);
-                      const midX = (start.x + end.x) / 2;
-
-                      const pathD = `M ${start.x} ${start.y} C ${midX} ${start.y}, ${midX} ${end.y}, ${end.x} ${end.y}`;
-
-                      const strokeColor = link.isActive
-                        ? 'var(--ink-strong)'
-                        : 'var(--border2)';
-                      const strokeWidth = link.isActive ? 2 : 1;
-
-                      return (
-                        <g key={link.id}>
-                          <path
-                            d={pathD}
-                            fill="none"
-                            stroke={strokeColor}
-                            strokeWidth={strokeWidth}
-                            strokeLinecap="square"
-                          />
-                          <rect
-                            x={start.x - 2}
-                            y={start.y - 2}
-                            width={4}
-                            height={4}
-                            fill={strokeColor}
-                          />
-                          <rect
-                            x={end.x - 2}
-                            y={end.y - 2}
-                            width={4}
-                            height={4}
-                            fill={strokeColor}
-                          />
-                        </g>
-                      );
-                    })}
-                  </svg>
-
-                  {(['m1', 'm2', 'w', 'l', 'r', 'f'] as KnockoutMatchId[]).map((id) =>
-                    renderFlowchartCard(id)
-                  )}
-                </div>
-
-              </div>
+      {/* View Mode 2: Stacked Stages List */}
+      {viewMode === 'cards' && (
+        <div className="space-y-6">
+          <div className="space-y-2.5">
+            <h3 className="text-[13px] font-semibold text-[var(--text-2)] px-1">
+              Opening Semifinals
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {renderListCard('m1')}
+              {renderListCard('m2')}
             </div>
           </div>
-        )}
 
-        {/* View Mode 2: Responsive Stacked Stages */}
-        {viewMode === 'cards' && (
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-3)] px-1">
-                STAGE 01 // OPENING SEMIFINALS
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {renderListCard('m1')}
-                {renderListCard('m2')}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-3)] px-1">
-                Winners and second chance bracket
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {renderListCard('w')}
-                {renderListCard('l')}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-3)] px-1">
-                STAGE 03 // LOWER FINAL (SECOND CHANCE)
-              </div>
-              <div className="max-w-xl">
-                {renderListCard('r')}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-wider text-[var(--ink-strong)] px-1 font-bold">
-                STAGE 04 // GRAND CHAMPIONSHIP FINAL
-              </div>
-              <div className="max-w-xl">
-                {renderListCard('f')}
-              </div>
+          <div className="space-y-2.5">
+            <h3 className="text-[13px] font-semibold text-[var(--text-2)] px-1">
+              Winners & Second Chance Bracket
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {renderListCard('w')}
+              {renderListCard('l')}
             </div>
           </div>
-        )}
-      </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div className="space-y-2.5">
+              <h3 className="text-[13px] font-semibold text-[var(--text-2)] px-1">
+                Lower Final
+              </h3>
+              {renderListCard('r')}
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="text-[13px] font-semibold text-[var(--ink-strong)] px-1">
+                Grand Final
+              </h3>
+              {renderListCard('f')}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

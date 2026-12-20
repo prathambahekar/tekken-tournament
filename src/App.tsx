@@ -1,5 +1,12 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { TournamentState, ActiveTab, KnockoutMatchId, MatchResultValue, TournamentFormat } from './types';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import {
+  TournamentState,
+  ActiveTab,
+  KnockoutMatchId,
+  MatchResultValue,
+  TournamentFormat,
+  TournamentHistorySession,
+} from './types';
 import {
   loadTournamentState,
   saveTournamentState,
@@ -8,12 +15,19 @@ import {
   computeStandings,
   computeKnockout,
 } from './utils/tournament';
+import {
+  loadTournamentHistory,
+  addSessionToHistory,
+  deleteSessionFromHistory,
+  createSessionFromState,
+} from './utils/history';
 import { Navbar } from './components/Navbar';
 import { PlayersTab } from './components/PlayersTab';
 import { PointsTableTab } from './components/PointsTableTab';
 import { MatchesTab } from './components/MatchesTab';
 import { KnockoutTab } from './components/KnockoutTab';
 import { RulesTab } from './components/RulesTab';
+import { HistoryTab } from './components/HistoryTab';
 import { CharacterPickerModal } from './components/CharacterPickerModal';
 import { ImportModal } from './components/ImportModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
@@ -41,6 +55,7 @@ export default function App() {
 
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [previewMode, setPreviewMode] = useState<boolean>(false);
+  const [historySessions, setHistorySessions] = useState<TournamentHistorySession[]>(loadTournamentHistory);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' } | null>(null);
 
   const showToast = (message: string, type: 'success' | 'info' = 'success') => {
@@ -61,14 +76,15 @@ export default function App() {
 
   // Sync tab with URL hash
   useEffect(() => {
+    const validTabs = ['players', 'table', 'matches', 'knockout', 'rules', 'history'];
     const hash = window.location.hash.replace('#', '') as ActiveTab;
-    if (['players', 'table', 'matches', 'knockout', 'rules'].includes(hash)) {
+    if (validTabs.includes(hash)) {
       setActiveTab(hash);
     }
 
     const handleHashChange = () => {
       const newHash = window.location.hash.replace('#', '') as ActiveTab;
-      if (['players', 'table', 'matches', 'knockout', 'rules'].includes(newHash)) {
+      if (validTabs.includes(newHash)) {
         setActiveTab(newHash);
       }
     };
@@ -104,6 +120,7 @@ export default function App() {
   const completedMatches = Object.keys(state.res).length;
   const totalMatches = fixtures.length;
   const remainingMatches = totalMatches - completedMatches;
+  const isRoundRobinComplete = completedMatches === totalMatches && totalMatches > 0;
 
   const koState = useMemo(() => computeKnockout(standings, state.ko), [standings, state.ko]);
   const championIndex = koState.f.winner;
@@ -272,19 +289,65 @@ export default function App() {
     showToast(
       `Imported tournament: ${importedState.names.length} players and ${Object.keys(importedState.res).length} match results loaded!`
     );
-    // Switch to Standings table so user immediately sees the results
+  };
+
+  // Restore historical tournament session
+  const handleRestoreSession = (session: TournamentHistorySession) => {
+    setState(session.stateSnapshot);
+    saveTournamentState(session.stateSnapshot);
+    showToast(`Restored "${session.title}" (${session.formattedDate})`);
     setActiveTab('table');
   };
 
+  // Snapshot current active session to history
+  const handleSnapshotCurrent = (customTitle?: string) => {
+    const title =
+      customTitle ||
+      (championName
+        ? `Tekken 7 Championship · ${championName} Victorious`
+        : `Tekken 7 Session · ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`);
+    const newSession = createSessionFromState(state, title);
+    const updated = addSessionToHistory(newSession);
+    setHistorySessions(updated);
+    showToast(`Session "${newSession.title}" saved to History`);
+  };
+
+  // Delete session from history
+  const handleDeleteSession = (sessionId: string) => {
+    const updated = deleteSessionFromHistory(sessionId);
+    setHistorySessions(updated);
+    showToast('Session removed from archive');
+  };
+
+  // Auto-archive completed championship tournaments to history once concluded
+  const lastAutoArchivedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (championIndex != null && isRoundRobinComplete) {
+      const sessionKey = `${championIndex}-${state.names.join(',')}-${Object.keys(state.res).length}`;
+      if (lastAutoArchivedRef.current !== sessionKey) {
+        lastAutoArchivedRef.current = sessionKey;
+        const champName = state.names[championIndex];
+        const title = `Tekken 7 Championship · ${champName} Victorious`;
+        const newSession = createSessionFromState(state, title);
+        const updated = addSessionToHistory(newSession);
+        setHistorySessions(updated);
+      }
+    }
+  }, [championIndex, isRoundRobinComplete, state]);
+
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors flex flex-col">
-      {/* Toast Notification: Sharp Technical Box */}
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col">
+      {/* Floating Apple-Style Monochrome Toast */}
       {toast && (
-        <div className="fixed top-16 sm:top-20 left-4 right-4 sm:left-auto sm:right-8 z-50 flex items-center gap-2 px-4 py-2.5 border border-white bg-black text-xs font-mono text-white shadow-2xl">
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-4 left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-2rem)] flex items-center gap-2.5 px-4 py-2.5 rounded-full apple-glass-elevated text-[13px] font-medium text-[var(--ink-strong)] shadow-[var(--shadow-elevated)] transition-all"
+        >
           {toast.type === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
           ) : (
-            <Info className="w-4 h-4 text-white shrink-0" />
+            <Info className="w-4 h-4 text-[var(--text-2)] shrink-0" />
           )}
           <span className="truncate">{toast.message}</span>
         </div>
@@ -298,8 +361,8 @@ export default function App() {
         onToggleTheme={() => setIsDark((prev) => !prev)}
       />
 
-      {/* Main Content Viewport with generous whitespace */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 pb-24 md:pb-12">
+      {/* Main Content Viewport */}
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-28 md:pb-14">
         {activeTab === 'players' && (
           <PlayersTab
             state={state}
@@ -353,6 +416,16 @@ export default function App() {
         )}
 
         {activeTab === 'rules' && <RulesTab playerCount={n} format={format} />}
+
+        {activeTab === 'history' && (
+          <HistoryTab
+            sessions={historySessions}
+            currentState={state}
+            onRestoreSession={handleRestoreSession}
+            onSnapshotCurrent={handleSnapshotCurrent}
+            onDeleteSession={handleDeleteSession}
+          />
+        )}
       </main>
 
       {/* Mobile Bottom Navigation Bar */}

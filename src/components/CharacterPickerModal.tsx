@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { ROSTER } from '../data/roster';
 import { Fighter } from '../types';
-import { Search, X } from 'lucide-react';
+import { Search, X, Check } from 'lucide-react';
 
 interface CharacterPickerModalProps {
   isOpen: boolean;
@@ -54,30 +54,41 @@ export const CharacterPickerModal: React.FC<CharacterPickerModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-xs select-none"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-sm select-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       role="dialog"
       aria-modal="true"
     >
-      <div className="flex flex-col w-full max-w-lg max-h-[85vh] sm:max-h-[80vh] bg-[var(--surface)] border border-[var(--border2)] shadow-2xl overflow-hidden pb-safe sm:pb-0 font-mono">
-        {/* Header with Technical Title */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[var(--surface2)] border-b border-[var(--border)] shrink-0">
-          <div className="text-xs font-bold uppercase tracking-wider text-[var(--ink-strong)]">
-            Choose a fighter for <span className="text-white underline">{playerName}</span>
+      <div className="flex flex-col w-full max-w-lg max-h-[86vh] sm:max-h-[80vh] rounded-t-[24px] sm:rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow-lg)] overflow-hidden pb-safe sm:pb-0">
+        {/* Mobile Grabber Handle */}
+        <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+          <span className="w-9 h-[5px] rounded-full bg-[var(--text-3)]/35" />
+        </div>
+
+        {/* Sheet Header */}
+        <div className="flex items-center justify-between px-5 pt-4 pb-2 shrink-0">
+          <div className="min-w-0 pr-3">
+            <h3 className="text-[18px] font-semibold text-[var(--ink-strong)] truncate">
+              Choose Fighter
+            </h3>
+            <p className="text-[12px] text-[var(--text-3)] truncate">
+              For {playerName}
+            </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center text-[var(--text-3)] hover:text-white hover:bg-[var(--surface3)] transition-colors"
+            className="w-8 h-8 rounded-full bg-[var(--surface2)] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--ink-strong)] hover:bg-[var(--surface3)] transition-colors shrink-0"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Search Bar */}
-        <div className="p-3 bg-[var(--surface)] border-b border-[var(--border)] shrink-0">
+        {/* Search Field */}
+        <div className="px-5 py-2.5 shrink-0">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-3)]" />
             <input
@@ -91,14 +102,14 @@ export const CharacterPickerModal: React.FC<CharacterPickerModalProps> = ({
                   onClose();
                 }
               }}
-              placeholder="Search fighters..."
-              className="w-full pl-9 pr-8 py-2 text-xs uppercase bg-[var(--bg)] border border-[var(--border)] text-[var(--ink-strong)] placeholder-[var(--text-3)] focus:outline-none focus:border-white transition-colors"
+              placeholder="Search fighters"
+              className="w-full pl-9 pr-9 py-2.5 text-[14px] rounded-xl bg-[var(--surface2)] text-[var(--ink-strong)] placeholder-[var(--text-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 transition-all"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[var(--text-3)] hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[var(--text-3)] hover:text-[var(--ink-strong)]"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -108,8 +119,7 @@ export const CharacterPickerModal: React.FC<CharacterPickerModalProps> = ({
         </div>
 
         {/* Fighter Grid */}
-        <div className="p-3 overflow-y-auto flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {/* None / Clear option */}
+        <div className="px-5 py-3 overflow-y-auto flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2">
           {!query && (
             <button
               type="button"
@@ -117,15 +127,14 @@ export const CharacterPickerModal: React.FC<CharacterPickerModalProps> = ({
                 onSelect(null);
                 onClose();
               }}
-              className={`flex items-center p-2 border text-left transition-colors min-h-[42px] ${
+              className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all active:scale-[0.97] min-h-[44px] ${
                 currentFighterId === null
-                  ? 'border-white bg-white text-black font-bold'
-                  : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text-3)] hover:text-white hover:bg-[var(--surface3)]'
+                  ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold'
+                  : 'bg-[var(--surface2)] text-[var(--text-2)] hover:text-[var(--ink-strong)] hover:bg-[var(--surface3)]'
               }`}
             >
-              <span className="text-xs font-bold uppercase truncate">
-                No fighter
-              </span>
+              <span className="text-[13px] truncate">No fighter</span>
+              {currentFighterId === null && <Check className="w-3.5 h-3.5 shrink-0" />}
             </button>
           )}
 
@@ -139,34 +148,36 @@ export const CharacterPickerModal: React.FC<CharacterPickerModalProps> = ({
                   onSelect(f.id);
                   onClose();
                 }}
-                className={`flex items-center p-2 border text-left transition-colors min-h-[42px] ${
+                className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all active:scale-[0.97] min-h-[44px] ${
                   isSelected
-                    ? 'border-white bg-white text-black font-bold'
-                    : 'border-[var(--border)] bg-[var(--surface2)] hover:bg-[var(--surface3)] hover:border-[var(--border2)] text-[var(--text)]'
+                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold'
+                    : 'bg-[var(--surface2)] hover:bg-[var(--surface3)] text-[var(--ink-strong)]'
                 }`}
               >
-                <span className="text-xs font-bold uppercase truncate block leading-tight">
+                <span className="text-[13px] font-medium truncate leading-tight">
                   {f.name}
                 </span>
+                {isSelected && <Check className="w-3.5 h-3.5 shrink-0 ml-1" />}
               </button>
             );
           })}
 
           {filteredFighters.length === 0 && (
-            <div className="col-span-full py-8 text-center text-xs text-[var(--text-3)] font-mono">
+            <div className="col-span-full py-10 text-center text-[13px] text-[var(--text-3)]">
               No fighters found for "{query}".
             </div>
           )}
         </div>
 
-        {/* Minimal Footer */}
-        <div className="px-4 py-2.5 border-t border-[var(--border)] bg-[var(--surface2)] flex items-center justify-between text-xs text-[var(--text-3)] shrink-0 font-mono">
+        {/* Footer */}
+        <div className="px-5 py-3.5 bg-[var(--surface2)]/40 flex items-center justify-between text-[12px] text-[var(--text-3)] shrink-0 tabular-nums">
           <span>{filteredFighters.length} fighters</span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-3 py-1 text-xs uppercase bg-[var(--surface)] hover:bg-[var(--surface3)] border border-[var(--border)] text-[var(--text-2)] hover:text-white transition-colors"
+            className="text-[14px] font-semibold text-[var(--ink-strong)] hover:opacity-75 transition-opacity"
           >
-            DISMISS
+            Done
           </button>
         </div>
       </div>

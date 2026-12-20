@@ -19,38 +19,35 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
 }) => {
   const tabs: {
     id: ActiveTab;
-    num: string;
     label: string;
-    icon: React.ComponentType<{ className?: string }>;
-    badge?: string | boolean;
-  }[  ] = [
-    { id: 'players', num: '01', label: 'Roster', icon: Users },
-    { id: 'table', num: '02', label: 'Table', icon: Trophy },
+    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+    badge?: string;
+    badgeTone?: 'win' | 'default';
+  }[] = [
+    { id: 'players', label: 'Roster', icon: Users },
+    { id: 'table', label: 'Standings', icon: Trophy },
     {
       id: 'matches',
-      num: '03',
       label: 'Matches',
       icon: Swords,
-      badge:
-        totalMatches > 0
-          ? `${completedMatches}/${totalMatches}`
-          : undefined,
+      badge: totalMatches > 0 ? `${completedMatches}/${totalMatches}` : undefined,
+      badgeTone: 'default',
     },
     {
       id: 'knockout',
-      num: '04',
       label: 'Playoffs',
       icon: GitBranch,
-      badge: hasChampion ? 'WIN' : undefined,
+      badge: hasChampion ? 'Final' : undefined,
+      badgeTone: 'win',
     },
   ];
 
   return (
     <nav
-      aria-label="Mobile Bottom Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-t border-[var(--border)] pb-safe select-none"
+      aria-label="Mobile Navigation"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 apple-glass pb-safe select-none"
     >
-      <div className="grid grid-cols-4 h-16 items-center divide-x divide-[var(--border)]">
+      <div className="grid grid-cols-4 h-[54px] items-center px-1">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const Icon = tab.icon;
@@ -60,37 +57,34 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               key={tab.id}
               type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`relative flex flex-col items-center justify-center h-full min-h-[48px] py-1 transition-colors ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center h-full min-h-[44px] transition-all active:scale-95 ${
                 isActive
-                  ? 'bg-[var(--surface2)] text-[var(--ink-strong)]'
+                  ? 'text-[var(--ink-strong)]'
                   : 'text-[var(--text-3)] hover:text-[var(--text)]'
               }`}
             >
-              {/* Active Top Line Indicator */}
-              {isActive && (
-                <span className="absolute top-0 left-0 right-0 h-[2px] bg-[var(--ink-strong)]" />
-              )}
-
-              {/* Icon & Tech Badge */}
               <div className="relative flex items-center justify-center">
-                <Icon className="w-4 h-4" />
+                <Icon className="w-[21px] h-[21px]" strokeWidth={isActive ? 2.25 : 1.7} />
                 {tab.badge && (
                   <span
-                    className={`absolute -top-2 -right-3 text-[8px] font-mono font-bold px-1 border ${
-                      tab.badge === 'WIN'
-                        ? 'border-[var(--ink-strong)] text-[var(--ink-strong)]'
+                    className={`absolute -top-1.5 -right-5 text-[9px] font-semibold tabular-nums px-1.5 py-[1px] rounded-full leading-tight ${
+                      tab.badgeTone === 'win'
+                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
                         : isActive
-                        ? 'border-[var(--ink-strong)] bg-[var(--ink-strong)] text-[var(--accent-contrast)]'
-                        : 'border-[var(--border2)] bg-[var(--surface3)] text-[var(--text-2)]'
+                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                        : 'bg-[var(--surface3)] text-[var(--text-2)]'
                     }`}
                   >
                     {tab.badge}
                   </span>
                 )}
               </div>
-
-              {/* Minimalist Tech Label with Number */}
-              <span className={`text-[10px] font-mono tracking-wider mt-1 leading-tight ${isActive ? 'font-bold' : ''}`}>
+              <span
+                className={`text-[10px] mt-[3px] leading-none tracking-[-0.01em] whitespace-nowrap ${
+                  isActive ? 'font-semibold' : 'font-medium'
+                }`}
+              >
                 {tab.label}
               </span>
             </button>

@@ -9,11 +9,11 @@ interface FighterAvatarProps {
 }
 
 const sizeMap = {
-  xs: 'w-6 h-6 text-[9px]',
-  sm: 'w-8 h-8 text-xs',
-  md: 'w-9 h-9 text-xs',
-  lg: 'w-11 h-11 text-sm',
-  xl: 'w-14 h-14 text-base',
+  xs: 'w-6 h-6 text-[9px] rounded-[7px]',
+  sm: 'w-8 h-8 text-[11px] rounded-[9px]',
+  md: 'w-9 h-9 text-[12px] rounded-[10px]',
+  lg: 'w-11 h-11 text-[13px] rounded-[12px]',
+  xl: 'w-14 h-14 text-[15px] rounded-[15px]',
 };
 
 function getInitials(name: string): string {
@@ -36,19 +36,20 @@ export const FighterAvatar: React.FC<FighterAvatarProps> = ({
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center font-mono font-bold shrink-0 overflow-hidden border border-[var(--border2)] bg-[var(--surface2)] text-[var(--text)] select-none tracking-tight rounded-none ${sizeMap[size]} ${className}`}
+      className={`relative inline-flex items-center justify-center font-semibold shrink-0 overflow-hidden bg-[var(--surface3)] text-[var(--text-2)] select-none tracking-tight ${sizeMap[size]} ${className}`}
       title={fighter ? `${fighter.name} (${fighter.style})` : name || 'Player'}
     >
       {portraitSrc && !imgError ? (
         <img
           src={portraitSrc}
           alt={fighter?.name || 'Fighter'}
-          className="w-full h-full object-cover filter contrast-105"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover"
           loading="lazy"
           onError={() => setImgError(true)}
         />
       ) : (
-        <span className="leading-none uppercase">{displayText}</span>
+        <span className="leading-none">{displayText}</span>
       )}
     </div>
   );

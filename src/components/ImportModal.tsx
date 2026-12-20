@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { TournamentState, MatchResultValue, KnockoutMatchId } from '../types';
 import { ROSTER_MAP } from '../data/roster';
-import { X, Upload, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
+import { X, Upload, CheckCircle2, AlertCircle, FileJson } from 'lucide-react';
 
 interface ImportModalProps {
   isOpen: boolean;
@@ -143,7 +143,6 @@ export const ImportModal: React.FC<ImportModalProps> = ({
     reader.readAsText(file);
   };
 
-  // One-click load for preset
   const handleLoadAttachmentPreset = async () => {
     try {
       const res = await fetch('/assets/aistudio/tekken-tournament-2026-11-03-fixed_46028ca2.json');
@@ -153,7 +152,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
       const text = await res.text();
       setJsonText(text);
       parseAndValidate(text);
-    } catch (err) {
+    } catch {
       const fallback = JSON.stringify({
         app: 'tekken-home',
         version: 1,
@@ -185,49 +184,52 @@ export const ImportModal: React.FC<ImportModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-xs select-none"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-sm select-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       role="dialog"
       aria-modal="true"
     >
-      <div className="flex flex-col w-full max-w-lg max-h-[88vh] sm:max-h-[82vh] bg-[var(--surface)] border border-[var(--border2)] shadow-2xl overflow-hidden pb-safe sm:pb-0 font-mono">
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-[var(--border)] bg-[var(--surface2)]">
-          <div className="flex items-center gap-2">
-            <Upload className="w-4 h-4 text-white" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-strong)]">
-              Import tournament
-            </h3>
-          </div>
+      <div className="flex flex-col w-full max-w-lg max-h-[88vh] sm:max-h-[84vh] rounded-t-[24px] sm:rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow-lg)] overflow-hidden pb-safe sm:pb-0">
+        {/* Mobile Grabber Handle */}
+        <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+          <span className="w-9 h-[5px] rounded-full bg-[var(--text-3)]/35" />
+        </div>
+
+        {/* Sheet Header */}
+        <div className="flex items-center justify-between px-5 pt-4 pb-2 shrink-0">
+          <h3 className="text-[18px] font-semibold text-[var(--ink-strong)]">
+            Import Tournament
+          </h3>
           <button
+            type="button"
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center text-[var(--text-3)] hover:text-white hover:bg-[var(--surface3)] transition-colors"
+            className="w-8 h-8 rounded-full bg-[var(--surface2)] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--ink-strong)] hover:bg-[var(--surface3)] transition-colors"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto">
-          {/* Preset Quick Load */}
-          <div className="p-3 bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs">
-            <div>
-              <span className="font-bold text-[var(--ink-strong)] block uppercase">
-                Load example
+        <div className="p-5 space-y-4 overflow-y-auto">
+          {/* Example Preset Row */}
+          <div className="p-3.5 rounded-2xl bg-[var(--surface2)] flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <span className="text-[14px] font-semibold text-[var(--ink-strong)] block">
+                Load Example
               </span>
-              <span className="text-[var(--text-3)] text-[11px]">
-                Pius, Hrishi, Ritu... (42 matches & playoffs)
+              <span className="text-[12px] text-[var(--text-3)] block truncate">
+                Pius, Hrishi, Ritu & more · 42 matches
               </span>
             </div>
             <button
               type="button"
               onClick={handleLoadAttachmentPreset}
-              className="px-3 py-1.5 bg-white text-black font-bold uppercase tracking-wider text-xs hover:opacity-90 inline-flex items-center gap-1.5 shrink-0"
+              className="px-3.5 py-1.5 rounded-xl bg-[var(--surface)] text-[var(--ink-strong)] text-[13px] font-semibold shadow-[var(--shadow-card)] hover:bg-[var(--surface3)] active:scale-[0.97] transition-all inline-flex items-center gap-1.5 shrink-0"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Use example</span>
+              <FileJson className="w-3.5 h-3.5" />
+              <span>Use Example</span>
             </button>
           </div>
 
@@ -236,11 +238,11 @@ export const ImportModal: React.FC<ImportModalProps> = ({
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className="p-6 border border-dashed border-[var(--border2)] hover:border-white bg-[var(--surface2)] cursor-pointer text-center transition-colors space-y-2"
+            className="p-6 rounded-2xl bg-[var(--surface2)]/70 hover:bg-[var(--surface2)] cursor-pointer text-center transition-colors space-y-1.5"
           >
-            <Upload className="w-5 h-5 mx-auto text-[var(--text-3)]" />
-            <div className="text-xs text-[var(--text-2)] uppercase">
-              <span className="font-bold text-white">Choose a file</span> or drag it here
+            <Upload className="w-5 h-5 mx-auto text-[var(--ink-strong)]" />
+            <div className="text-[13px] text-[var(--text-2)]">
+              <span className="font-semibold text-[var(--ink-strong)]">Choose a JSON file</span> or drag it here
             </div>
             <input
               ref={fileInputRef}
@@ -251,10 +253,10 @@ export const ImportModal: React.FC<ImportModalProps> = ({
             />
           </div>
 
-          {/* Paste JSON area */}
-          <div>
-            <label className="block text-[11px] font-bold text-[var(--text-3)] mb-1 uppercase tracking-wider">
-              OR PASTE JSON PAYLOAD:
+          {/* Paste JSON Area */}
+          <div className="space-y-1.5">
+            <label className="block text-[12px] font-medium text-[var(--text-2)] px-0.5">
+              Or paste tournament JSON
             </label>
             <textarea
               value={jsonText}
@@ -268,38 +270,38 @@ export const ImportModal: React.FC<ImportModalProps> = ({
                 }
               }}
               rows={4}
-              placeholder='Paste tournament JSON string here...'
-              className="w-full p-2.5 text-xs font-mono bg-[var(--bg)] border border-[var(--border)] text-[var(--ink-strong)] focus:outline-none focus:border-white transition-colors resize-none"
+              placeholder="Paste JSON data here..."
+              className="w-full p-3 text-[12px] font-mono rounded-xl bg-[var(--surface2)] text-[var(--ink-strong)] placeholder-[var(--text-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 transition-all resize-none"
             />
           </div>
 
-          {/* Error Message */}
+          {/* Error Alert */}
           {error && (
-            <div className="flex items-center gap-2 p-3 bg-[var(--surface2)] border border-[var(--danger)] text-xs text-[var(--danger)]">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[var(--surface2)] text-[13px] text-[var(--ink-strong)]">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Valid Preview Card */}
           {preview && (
-            <div className="p-3.5 bg-[var(--surface2)] border border-white space-y-2 text-xs">
-              <div className="flex items-center gap-2 font-bold text-white uppercase">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>VALID TOURNAMENT ARCHIVE:</span>
+            <div className="p-4 rounded-2xl bg-[var(--accent-soft)] space-y-2 text-[13px]">
+              <div className="flex items-center gap-2 font-semibold text-[var(--ink-strong)]">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>Ready to import</span>
               </div>
-              <div className="space-y-1 text-[var(--text-2)] text-[11px]">
+              <div className="space-y-1 text-[var(--text-2)] text-[12px]">
                 <div>
-                  <span className="text-white font-bold">{preview.names.length} players:</span>{' '}
+                  <span className="font-semibold text-[var(--ink-strong)]">{preview.names.length} players:</span>{' '}
                   {preview.names.join(', ')}
                 </div>
                 <div>
-                  <span className="text-white font-bold">MATCH RECORD:</span>{' '}
-                  {preview.matchesCount} completed fixtures
+                  <span className="font-semibold text-[var(--ink-strong)]">Matches:</span>{' '}
+                  {preview.matchesCount} recorded results
                 </div>
                 <div>
-                  <span className="text-white font-bold">PLAYOFF BRACKET:</span>{' '}
-                  {preview.hasKnockout ? 'Progression state included' : 'No playoff matches played yet'}
+                  <span className="font-semibold text-[var(--ink-strong)]">Playoffs:</span>{' '}
+                  {preview.hasKnockout ? 'Bracket results included' : 'Not started yet'}
                 </div>
               </div>
             </div>
@@ -307,19 +309,21 @@ export const ImportModal: React.FC<ImportModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-4 sm:px-5 py-3 border-t border-[var(--border)] bg-[var(--surface2)]">
+        <div className="flex items-center justify-end gap-2.5 px-5 py-3.5 bg-[var(--surface2)]/40 shrink-0">
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 text-xs uppercase bg-[var(--surface)] hover:bg-[var(--surface3)] border border-[var(--border)] text-[var(--text-2)] hover:text-white transition-colors"
+            className="px-4 py-2 rounded-xl text-[13px] font-medium bg-[var(--surface2)] hover:bg-[var(--surface3)] text-[var(--ink-strong)] transition-colors"
           >
             Cancel
           </button>
           <button
+            type="button"
             onClick={handleConfirmImport}
             disabled={!preview}
-            className="px-4 py-1.5 text-xs font-bold uppercase bg-white text-black hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="px-4 py-2 rounded-xl text-[13px] font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 disabled:opacity-35 disabled:cursor-not-allowed active:scale-[0.97] transition-all"
           >
-            Replace current tournament
+            Replace Tournament
           </button>
         </div>
       </div>

@@ -48,4 +48,40 @@ export interface TournamentState {
   ko: Record<KnockoutMatchId, number | null>; // matchId -> winner player index
 }
 
-export type ActiveTab = 'players' | 'table' | 'matches' | 'knockout' | 'rules';
+export type ActiveTab = 'players' | 'table' | 'matches' | 'knockout' | 'rules' | 'history';
+
+export interface TournamentPlacement {
+  rank: number;
+  playerIndex: number;
+  name: string;
+  fighter?: Fighter | null;
+  pts: number;
+  w: number;
+  l: number;
+  diff: number;
+  medal?: 'gold' | 'silver' | 'bronze' | 'fourth' | 'participant';
+  stage?: string; // e.g. "Grand Champion", "Grand Finalist", "Losers Final", "Top 4 Semi"
+}
+
+export interface TournamentHistorySession {
+  id: string;
+  title: string;
+  timestamp: string; // ISO string e.g. "2026-11-03T17:06:50.221Z"
+  formattedDate: string; // e.g. "Nov 03, 2026 · 17:06"
+  format: TournamentFormat;
+  playerCount: number;
+  totalMatches: number;
+  completedMatches: number;
+  isComplete: boolean;
+  champion: {
+    name: string;
+    fighter?: Fighter | null;
+  } | null;
+  runnerUp: {
+    name: string;
+    fighter?: Fighter | null;
+  } | null;
+  placements: TournamentPlacement[];
+  stateSnapshot: TournamentState;
+  notes?: string;
+}

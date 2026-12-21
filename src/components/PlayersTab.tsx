@@ -320,26 +320,28 @@ export const PlayersTab: React.FC<PlayersTabProps> = ({
           <button
             type="button"
             onClick={onExport}
-            className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-[var(--surface2)] text-[var(--ink-strong)] text-[13px] font-medium hover:bg-[var(--surface3)] active:scale-[0.97] transition-all inline-flex items-center justify-center gap-1.5"
+            className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-[var(--surface2)] text-[var(--ink-strong)] text-[13px] font-medium hover:bg-[var(--surface3)] active:scale-[0.97] transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
-            <Download className="w-4 h-4 text-[var(--text-2)]" />
+            <Download className="w-4 h-4 text-[var(--text-2)] shrink-0" />
             <span>Export</span>
           </button>
           <button
             type="button"
             onClick={onOpenImportModal}
-            className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-[var(--surface2)] text-[var(--ink-strong)] text-[13px] font-medium hover:bg-[var(--surface3)] active:scale-[0.97] transition-all inline-flex items-center justify-center gap-1.5"
+            className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-[var(--surface2)] text-[var(--ink-strong)] text-[13px] font-medium hover:bg-[var(--surface3)] active:scale-[0.97] transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
-            <Upload className="w-4 h-4 text-[var(--text-2)]" />
+            <Upload className="w-4 h-4 text-[var(--text-2)] shrink-0" />
             <span>Import</span>
           </button>
           <button
             type="button"
             onClick={() => setConfirmResetOpen(true)}
-            className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-[var(--surface2)] text-[var(--text-2)] hover:text-[var(--ink-strong)] hover:bg-[var(--surface3)] text-[13px] font-medium active:scale-[0.97] transition-all inline-flex items-center justify-center gap-1.5"
+            aria-label="Clear match results"
+            title="Clear match results"
+            className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-[var(--surface2)] text-[var(--text-2)] hover:text-[var(--ink-strong)] hover:bg-[var(--surface3)] text-[13px] font-medium active:scale-[0.97] transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
-            <Trash2 className="w-4 h-4" />
-            <span>Clear Results</span>
+            <Trash2 className="w-4 h-4 shrink-0" />
+            <span>Clear</span>
           </button>
         </div>
       </div>

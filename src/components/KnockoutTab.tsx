@@ -53,7 +53,7 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
           particleCount: 70,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ['#111113', '#52525b', '#a1a1aa', '#e4e4e7', '#ffffff'],
+          colors: ['#e53935', '#f5b82e', '#ffffff', '#3b82f6', '#ff6b63'],
         });
       } catch {
         // safe fallback
@@ -326,23 +326,23 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
         </div>
       </div>
 
-      {/* Monochrome Champion Banner */}
+      {/* Tekken 7 Champion Banner */}
       {championStandingsRow && (
-        <div className="rounded-[22px] p-5 bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[var(--shadow-elevated)]">
+        <div className="rounded-[22px] p-5 bg-gradient-to-br from-[#b91c1c] via-[#991b1b] to-[#1a1410] text-white shadow-[var(--shadow-elevated)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[var(--accent-contrast)]/15 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--accent-gold)]/20 text-[var(--accent-gold)] flex items-center justify-center shrink-0">
                 <Trophy className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[12px] font-medium opacity-75 block">
+                <span className="text-[12px] font-semibold text-[#ffd059] block">
                   Tournament Champion
                 </span>
                 <h2 className="text-[22px] sm:text-[24px] font-display font-bold leading-tight">
                   {championStandingsRow.name}
                 </h2>
                 {championStandingsRow.fighter && (
-                  <p className="text-[13px] opacity-75 mt-0.5">
+                  <p className="text-[13px] text-white/80 mt-0.5">
                     {championStandingsRow.fighter.name} · {championStandingsRow.fighter.style}
                   </p>
                 )}
@@ -352,7 +352,7 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
             <div className="flex items-center justify-between sm:justify-end gap-4">
               {runnerUpStandingsRow && (
                 <div className="text-left sm:text-right">
-                  <span className="text-[11px] opacity-65 block">Runner-up</span>
+                  <span className="text-[11px] text-white/65 block">Runner-up</span>
                   <span className="text-[14px] font-semibold">
                     {runnerUpStandingsRow.name}
                   </span>
@@ -361,7 +361,7 @@ export const KnockoutTab: React.FC<KnockoutTabProps> = ({
               <button
                 type="button"
                 onClick={handleCopyRecap}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[var(--accent-contrast)] text-[var(--accent)] hover:opacity-90 active:scale-[0.97] transition-all shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[#f5b82e] text-[#1a1200] hover:bg-[#ffd059] active:scale-[0.97] transition-all shrink-0"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 <span>{copied ? 'Copied' : 'Copy Summary'}</span>

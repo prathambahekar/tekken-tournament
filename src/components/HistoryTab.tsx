@@ -163,7 +163,7 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-[13px] font-semibold text-[var(--ink-strong)] hidden sm:inline">
+                  <span className={`text-[13px] font-semibold hidden sm:inline ${session.champion ? 'text-[var(--accent-gold-ink)]' : 'text-[var(--text-3)]'}`}>
                     {winnerName}
                   </span>
                   <ChevronDown
@@ -188,7 +188,7 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
                           <span
                             className={`w-5 text-[12px] shrink-0 ${
                               p.rank === 1
-                                ? 'font-bold text-[var(--ink-strong)]'
+                                ? 'font-bold text-[var(--accent-gold-ink)]'
                                 : 'text-[var(--text-3)]'
                             }`}
                           >

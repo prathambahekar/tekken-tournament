@@ -154,9 +154,9 @@ export const PointsTableTab: React.FC<PointsTableTabProps> = ({
                           <div
                             className={`w-7 h-7 rounded-full flex items-center justify-center font-semibold text-[12px] shrink-0 tabular-nums ${
                               isLeader
-                                ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                                ? 'bg-[var(--accent-gold)] text-[var(--accent-gold-contrast)]'
                                 : isTop4
-                                ? 'bg-[var(--accent-soft)] text-[var(--ink-strong)]'
+                                ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
                                 : 'bg-[var(--surface2)] text-[var(--text-3)]'
                             }`}
                           >
@@ -250,18 +250,18 @@ export const PointsTableTab: React.FC<PointsTableTabProps> = ({
                         <tr className={`transition-colors hover:bg-[var(--surface2)]/60 ${index % 2 === 1 ? 'bg-[var(--surface2)]/25' : ''}`}>
                           <td className="py-3.5 pl-5 pr-3 text-center tabular-nums">
                             {row.status === 'Q' ? (
-                              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--ink-strong)] font-semibold text-[12px]" title="Qualified">
+                              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-gold-soft)] text-[var(--accent-gold-ink)] font-semibold text-[12px]" title="Qualified">
                                 Q
                               </span>
                             ) : row.status === 'DQ' ? (
-                              <span className="text-[12px] font-medium text-[var(--text-3)]" title="Eliminated">
+                              <span className="text-[12px] font-medium text-[var(--loss-ink)]" title="Eliminated">
                                 DQ
                               </span>
                             ) : (
                               <span
                                 className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-[13px] font-semibold ${
                                   isLeader
-                                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                                    ? 'bg-[var(--accent-gold)] text-[var(--accent-gold-contrast)]'
                                     : isTop4
                                     ? 'text-[var(--ink-strong)]'
                                     : 'text-[var(--text-3)]'

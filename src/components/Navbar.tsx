@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => onTabChange('players')}
           className="font-display font-bold text-[19px] sm:text-[20px] tracking-[-0.02em] text-[var(--ink-strong)] whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
         >
-          Tekken 7
+          Tekken <span className="text-[var(--accent)]">7</span>
         </button>
 
         {/* Zone 2: Centered Segmented Tab Control (Desktop) */}
